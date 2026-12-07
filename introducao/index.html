@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Codex — Crônicas do Mar Áster</title>
+  <style>
+    @font-face { font-family: Tormavento; src: url("/fonts/Tormavento-Regular.ttf") format("truetype"); }
+    @font-face { font-family: Vinhavedo; src: url("/fonts/Vinhavedo-Regular.ttf") format("truetype"); }
+    @font-face { font-family: Coronos; src: url("/fonts/SongOfCoronos.ttf") format("truetype"); }
+    @font-face { font-family: Assinatura; src: url("/fonts/PhotographSignature.ttf") format("truetype"); }
+    :root { --ink:#2b2418; --faint:#6b5a3a; --vine:#46592f; --rope:#5a3f1e; --gold:#9a7a38; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#1c201c; color:var(--ink); font-family:"Palatino Linotype",Palatino,Georgia,serif; }
+    .toolbar { position:sticky; top:0; z-index:9; display:flex; justify-content:center; gap:14px; align-items:center; padding:12px; background:#111814; color:#f7f1df; font:14px system-ui,sans-serif; }
+    button { border:0; border-radius:7px; padding:10px 16px; background:#d5bd82; color:#201f19; font-weight:700; cursor:pointer; }
+
+    .page { position:relative; width:210mm; height:297mm; margin:22px auto; padding:26mm 32mm 24mm; overflow:hidden;
+      background:
+        radial-gradient(ellipse at 18% 12%, #fff7dd88 0, transparent 45%),
+        radial-gradient(ellipse at 85% 90%, #8a5f2a55 0, transparent 40%),
+        radial-gradient(circle at 70% 30%, #b98a4a22 0, transparent 30%),
+        radial-gradient(circle at 25% 72%, #8a5f2a2e 0, transparent 22%),
+        #ecdcb4;
+      box-shadow:0 10px 40px #000a, inset 0 0 38mm #6b4519cc, inset 0 0 8mm #3b240aee; }
+    .grain { position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.5;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .1  0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+    .stain { position:absolute; border-radius:50%; pointer-events:none; mix-blend-mode:multiply;
+      background:radial-gradient(circle, #5b3a1700 40%, #5b3a1740 62%, #5b3a1722 66%, transparent 72%); }
+    .burn { position:absolute; right:-10mm; bottom:-10mm; width:60mm; height:60mm; background:radial-gradient(circle at 80% 80%, #1a0e04cc 25%, #3b210855 48%, transparent 70%); pointer-events:none; }
+    .burn.tl { right:auto; bottom:auto; left:-14mm; top:-14mm; background:radial-gradient(circle at 20% 20%, #1a0e04cc 22%, #3b210855 44%, transparent 66%); }
+    .crease { position:absolute; left:0; right:0; top:50%; height:1px; background:linear-gradient(90deg,transparent,#3b210855 20%,#3b210855 80%,transparent); box-shadow:0 1px 0 #fff4; pointer-events:none; }
+
+    /* ---------- ADORNOS (cifra) ---------- */
+    .orn-v { position:absolute; left:0; right:0; text-align:center; white-space:nowrap; overflow:hidden;
+      font-family:Vinhavedo,serif; color:var(--vine); letter-spacing:-.1em; line-height:1; }
+    .orn-top { top:10mm; font-size:25pt; }
+    .orn-bot { bottom:9mm; font-size:25pt; transform:scaleY(-1); }
+    /* Tormavento: corda trançada, só emenda com entrelinha ~0.5 e corpo grande */
+    .orn-r { position:absolute; top:16mm; bottom:16mm; width:12mm; overflow:hidden; display:flex; flex-direction:column; align-items:center;
+      font-family:Tormavento,serif; color:var(--rope); font-size:36pt; line-height:.52; }
+    .orn-l { left:9mm; } .orn-rr { right:9mm; }
+    .orn-r span { display:block; }
+    .divider { margin:4mm auto; text-align:center; font-family:Vinhavedo,serif; color:var(--vine); letter-spacing:-.1em; font-size:19pt; line-height:1; white-space:nowrap; overflow:hidden; max-width:130mm; }
+    /* segredos de margem: cifra pequena, parece rabisco de vinha. SEM acentos (as fontes não têm) */
+    .secrets { display:flex; flex-wrap:wrap; justify-content:space-between; gap:3mm 6mm; margin:4mm 0 0; }
+    .secret { width:68mm; font:11.5pt/1.02 Vinhavedo,serif; letter-spacing:-.1em; color:var(--vine); text-transform:uppercase; opacity:.85; transform:rotate(-.8deg); }
+    .secret:nth-child(even) { transform:rotate(.7deg); }
+
+    /* ---------- texto ---------- */
+    .num { position:absolute; top:16mm; right:34mm; color:var(--faint); font:14pt Coronos,serif; }
+    h1 { margin:1mm 0 4mm; font:400 27pt/1.1 Coronos,"Palatino Linotype",serif; letter-spacing:.02em; color:#241b0e; }
+    .body-copy { font-size:12.6pt; line-height:1.68; text-align:justify; hyphens:auto; }
+    .body-copy p { margin:0 0 .8em; text-indent:1.4em; }
+    .body-copy p.first { text-indent:0; }
+    .initial { float:left; width:15mm; height:15mm; margin:1mm 3mm 0 0; display:flex; align-items:center; justify-content:center;
+      border:1.5px solid var(--gold); background:#c9a96a33; font:400 32pt/1 Coronos,"Palatino Linotype",serif; color:#5b4420; }
+    s { text-decoration:none; background:linear-gradient(transparent 47%, #2b2418 48%, #2b2418 54%, transparent 55%); padding:0 1px; }
+    .blot { display:inline-block; vertical-align:-1px; height:.95em; background:#241b0e; border-radius:2px 5px 3px 6px; box-shadow:0 0 3px #241b0e; opacity:.92; }
+    .art { display:block; width:90mm; margin:3mm auto 2mm; mix-blend-mode:multiply; filter:sepia(.45) contrast(1.05); }
+    .torn { position:absolute; left:0; right:0; bottom:0; height:22mm; pointer-events:none; background:linear-gradient(to top, #6b4519 0, #6b451900 100%); }
+    .seal { position:absolute; width:22mm; height:22mm; right:30mm; top:196mm; border-radius:50%;
+      background:radial-gradient(circle at 35% 30%, #b3402e, #7a1d12 60%, #4d0f08); box-shadow:0 2px 5px #0007, inset 0 0 0 2mm #8d2a1c, inset 0 0 0 2.4mm #5d150c;
+      display:flex; align-items:center; justify-content:center; font:28pt/1 Vinhavedo,serif; color:#e9a590; letter-spacing:-.1em; transform:rotate(-10deg); }
+    .page { display:flex; flex-direction:column; }
+    .page > .secrets { margin-top:auto; margin-bottom:6mm; position:relative; z-index:2; }
+    #p2 .body-copy { font-size:13.4pt; line-height:1.8; }
+    #p3 .body-copy { font-size:13.6pt; line-height:1.85; }
+    #p2 .secret, #p3 .secret { font-size:14pt; }
+    #p3 .divider { margin:10mm auto; }
+
+    .gm { background:#1d2420; color:#e9e2cf; padding:20mm; height:auto; min-height:297mm; font:13px/1.55 system-ui,sans-serif; box-shadow:none; }
+    .gm h1 { font:400 24pt Coronos,serif; color:#e8c97f; margin-top:0; }
+    .gm h2 { margin:6mm 0 1mm; font-size:12pt; color:#e8c97f; }
+    .gm code { background:#0004; padding:1px 5px; border-radius:4px; }
+    .gm p, .gm li { margin:1.5mm 0; }
+    .gm .w { color:#e0a35e; }
+
+    @page { size:A4; margin:0; }
+    @media print { body { background:#fff; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .toolbar, .gm { display:none; } .page { margin:0; box-shadow:none; break-after:page; } }
+    /* mapa */
+    .mapbox { position:relative; width:150mm; margin:0 auto; border:1.2mm double #3b2f1a; padding:1.2mm; background:#d9bf86; }
+    .mapbox img.map { display:block; width:100%; mix-blend-mode:multiply; }
+    .lbl { position:absolute; transform:translate(-50%,-50%); text-align:center; font:400 15pt/1 Coronos,serif; color:#2b2418; white-space:nowrap; text-shadow:0 0 3px #efe1b8, 0 0 6px #efe1b8, 0 0 9px #efe1b8; pointer-events:none; }
+    .lbl small { display:block; margin-top:.6mm; font:italic 7.5pt/1 "Palatino Linotype",Georgia,serif; letter-spacing:.02em; color:#4a3b1f; }
+    .lbl.big { font-size:19pt; }
+    .compass { position:absolute; top:1.5%; right:1.5%; width:27mm; height:27mm; }
+    .legend { margin:6mm auto 0; width:150mm; display:grid; grid-template-columns:1fr 1fr 1fr; gap:2mm 6mm; font:italic 9.5pt/1.25 "Palatino Linotype",Georgia,serif; color:#4a3b1f; }
+    .legend b { display:block; font:400 12pt Coronos,serif; font-style:normal; color:#241b0e; }
+
+    /* verso */
+    .hand { font-family:Assinatura,"Segoe Script",cursive; color:var(--hand); font-size:21pt; line-height:1.3; }
+    .letter { margin:4mm 0 0; transform:rotate(-.5deg); }
+    .plate { position:relative; width:152mm; margin:9mm auto 0; transform:rotate(-1.3deg); box-shadow:0 2px 6px #0007, 0 8px 18px #0005; border:1.3mm solid #1a1510; outline:.6mm solid #9a7a38; outline-offset:-1.9mm; background:#000; }
+    .plate img { display:block; width:100%; }
+    .plate::before, .plate::after { content:""; position:absolute; width:22mm; height:7mm; background:#e6d29aaa; box-shadow:0 1px 2px #0003; }
+    .plate::before { top:-3mm; left:-6mm; transform:rotate(-34deg); }
+    .plate::after { bottom:-3mm; right:-6mm; transform:rotate(-34deg); }
+
+    #p2 .body-copy { font-size:11.8pt; line-height:1.5; }
+    #p2 .body-copy p { margin:0 0 .45em; }
+    #p2 h2 { font:400 21pt/1 Coronos,"Palatino Linotype",serif; margin:2mm 0 3mm; color:#241b0e; }
+    #p2 .divider { margin:3mm auto; }
+    #p2 .secrets { gap:1.5mm 6mm; margin-bottom:3mm; }
+    #p2 .secret { font-size:9.6pt; width:68mm; }
+    #verso .secret, #frente .secret { font-size:14pt; }
+  </style>
+</head>
+<body>
+  <div class="toolbar"><span>O Codex · quatro páginas, frente e verso</span><button onclick="window.print()">Imprimir / salvar em PDF</button></div>
+
+  <!-- ================= I ================= -->
+  <article class="page" id="p1">
+    <div class="grain"></div><div class="burn"></div><div class="crease"></div>
+    <div class="stain" style="width:40mm;height:40mm;left:30mm;top:215mm"></div>
+    <div class="orn-v orn-top" data-rep="ASTRA DESLIZA PELO TEMPO COMO UM RIO FLUI "></div>
+    <div class="orn-v orn-bot" data-rep="ASTRA DESLIZA PELO TEMPO COMO UM RIO FLUI "></div>
+    <div class="orn-r orn-l" data-rope="CIFRO ESTAS PALAVRAS PARA QUE O REI NAO AS LEIA"></div>
+    <div class="orn-r orn-rr" data-rope="CIFRO ESTAS PALAVRAS PARA QUE O REI NAO AS LEIA"></div>
+    <div class="num">7</div>
+
+    <h1>Aurora dos tempos</h1>
+    <div class="body-copy">
+      <p class="first"><span class="initial">O</span>s fatos que vou narrar são anteriores ao nome de Trentor, ou pelo menos a ele ser comum a todos que hoje o usam.</p>
+      <p>Há muito tempo, na aurora dos tempos, uma estrela se encantou com a beleza da vida. A luz dela deu a volta ao mundo e várias noites ficaram claras. Há desenhos disso em cavernas, e bardos bêbados cantam a estrela nas tavernas. Uma história, você dirá.</p>
+      <p>Eu busco uma verdade maior. Tenho motivos de sobra para acreditar que Astra é mais que um nome antigo.</p>
+      <p>Começo pela minha terra. O Mar Áster é um lugar calmo, e depois do MagiCentre achar aqui qualquer coisa da aurora dos tempos é quase impossível. O MagiCentre é outra coisa de que busco respostas, e desconfio que tem ligação com a estrela.</p>
+    </div>
+    <img class="art" src="/introducao/ilustracao.png" alt="">
+    <div class="body-copy"><p class="first">Todo começo tem de sair de algum lugar. Por que não de onde moro?</p></div>
+    <div class="secrets">
+      <div class="secret" data-t="Cifro estas palavras para que o rei nao as leia. Se voce as le, ele ja sabe que existem, mas nao sabe o que dizem. Isso me basta."></div>
+      <div class="secret" data-t="Ela desliza pelo tempo. Ou sua consciencia. Nossos encontros sao fora de ordem. Encontrei-a velha antes de te-la visto crianca, e ela me chamou pelo nome antes de eu o ter."></div>
+      <div class="secret" data-t="Nome dito demais enfraquece. Por isso escrevo Astra tao pouco."></div>
+      <div class="secret" data-t="Quem escreveu antes de mim tambem cifrou. Nenhum terminou a frase."></div>
+    </div>
+    <div class="seal" data-rep="OA"></div>
+    <div class="torn"></div>
+  </article>
+
+  <!-- ================= II (conto das ilhas + Antes do Centro) ================= -->
+  <article class="page" id="p2">
+    <div class="grain"></div><div class="burn tl"></div><div class="crease"></div>
+    <div class="stain" style="width:46mm;height:34mm;right:24mm;top:150mm"></div>
+    <div class="orn-v orn-top" data-rep="CADA UM PERDEU ALGO QUE NINGUEM LEMBRA "></div>
+    <div class="orn-v orn-bot" data-rep="A MUDANCA NAO COMECOU NO CENTRO "></div>
+    <div class="orn-r orn-l" data-rope="TODA PORTA TEM UM VIGIA"></div>
+    <div class="orn-r orn-rr" data-rope="OLHE PARA O QUE CAIU E PARA O VAZIO QUE FICOU"></div>
+    <div class="num">12</div>
+
+    <h1>Como se fez o Mar Áster</h1>
+    <div class="body-copy">
+      <p class="first"><span class="initial">O</span> Mar Áster tem uma história velha sobre como foi feito. Dizem que uma estrela caiu do céu e se quebrou em seis pedaços.</p>
+      <p>O primeiro caiu com tanta força que a terra tremeu por dias, até assentar. Foi Brasatreva, porque a estrela precisava descansar.</p>
+      <p>O segundo virou noite, e foi Sangueterna, porque ela sentia saudade das outras estrelas.</p>
+      <p>O terceiro virou fogo, e foi Cinzaferro, porque longe do céu fazia frio.</p>
+      <p>O quarto virou floresta, e foi Floracor, porque ela não queria ficar sozinha.</p>
+      <p>O quinto virou vento, e foi Tormavento, porque ela sentia falta de viajar.</p>
+      <p>O sexto virou gelo, e foi Lembrafria. Depois de tanto procurar, ela só queria parar.</p>
+      <p>Quem conta isso para criança termina dizendo que, nas noites claras, ainda dá para ouvir a estrelinha chorando pelos pedaços.</p>
+    </div>
+    <div class="divider" data-rep="A ESTRELA NAO FOI A UNICA COISA A CAIR " style="font-size:15pt"></div>
+    <h2>Antes do Centro</h2>
+    <div class="body-copy">
+      <p class="first">Falta falar do MagiCentre. Dizem que antes dele a magia andava por outros caminhos. Em certos lugares uma promessa mexia na pedra, e em outros bastava lembrar de um morto para acender uma chama. Depois veio a reorganização. Uns caminhos fecharam, outros se encontraram, e o que era comum ficou impossível. Quem sobreviveu chamou aquilo de MagiCentre. Quem nasceu depois achou que o mundo sempre tinha sido assim.</p>
+      <p>Ninguém sabe a causa, e eu também não. Mas não acredito que a estrela e a mudança sejam duas histórias. Não procurem o começo onde todo mundo olha. O Centro é onde a mudança foi sentida, e isso pode ser outra coisa que o lugar onde ela começou. E esse espaço<span class="blot" style="width:8mm"></span></p>
+    </div>
+    <div class="secrets">
+      <div class="secret" data-t="Beladona sabe algo sobre o eremita. Tenha cuidado com as palavras e acordos. Ela nunca diz o que quer dizer, e nunca precisa mentir."></div>
+      <div class="secret" data-t="O eremita nao estudou o rei para vence-lo. Estudou o que faltava em quem o seguia."></div>
+      <div class="secret" data-t="Nao confie em quem diz que nao quer nada. Eu quase confiei."></div>
+      <div class="secret" data-t="Cada um deu uma coisa, e nenhum deu a mesma. Um deles deu o proprio nome, por isso so sei contar cinco."></div>
+      <div class="secret" data-t="Conto as ilhas e sempre falta uma. Nao e ilha que falta. Falta o que eu fazia ao contar."></div>
+      <div class="secret" data-t="A mudanca nao foi um fim. Foi um aviso, e ninguem estava de pe para ouvir."></div>
+      <div class="secret" data-t="Se a magia mudou, alguem decidiu que era a hora. Pense em quem ganha com um mundo que esquece."></div>
+      <div class="secret" data-t="Astra nao caiu. Astra desceu. Quem confundiu as duas coisas queria que ela estivesse morta."></div>
+    </div>
+    <div class="torn"></div>
+  </article>
+
+  <!-- ================= FRENTE: MAPA ================= -->
+  <article class="page" id="frente">
+    <div class="grain"></div><div class="burn tl"></div><div class="crease"></div>
+    <div class="stain" style="width:46mm;height:34mm;right:20mm;top:238mm"></div>
+    <div class="orn-v orn-top" data-rep="TODA ILHA GUARDA UM PEDACO DO QUE ELA SENTIU "></div>
+    <div class="orn-v orn-bot" data-rep="TODA ILHA GUARDA UM PEDACO DO QUE ELA SENTIU "></div>
+    <div class="orn-r orn-l" data-rope="O MAR ASTER LEMBRA"></div>
+    <div class="orn-r orn-rr" data-rope="O MAR ASTER LEMBRA"></div>
+
+    <h1>O Mar Áster</h1>
+    <div class="mapbox">
+      <img class="map" src="/introducao/mapa-antigo.png" alt="">
+      <div class="lbl big" style="left:21%;top:41%">Floracor<small>Ilha do Florescer</small></div>
+      <div class="lbl big" style="left:46%;top:21%">Cinzaferro<small>Ilha das Cinzas</small></div>
+      <div class="lbl big" style="left:80%;top:60%">Tormavento<small>Ilha das Tempestades</small></div>
+      <div class="lbl big" style="left:66%;top:83%">Lembrafria<small>Ilha do Silêncio</small></div>
+      <div class="lbl big" style="left:27%;top:84%">Sangueterna<small>Ilha que Esqueceu a Paz</small></div>
+      <div class="lbl" style="left:50%;top:60%">Brasatreva<small>Ilha do Impacto</small></div>
+      <svg class="compass" viewBox="-50 -50 100 100" aria-hidden="true">
+        <circle r="31" fill="none" stroke="#2b2418" stroke-width="1.2"/>
+        <circle r="26" fill="none" stroke="#2b2418" stroke-width=".6"/>
+        <path d="M0,-44 L6,-6 L44,0 L6,6 L0,44 L-6,6 L-44,0 L-6,-6 Z" fill="#efe1b8" stroke="#2b2418" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M0,-44 L6,-6 L0,0 Z M44,0 L6,6 L0,0 Z M0,44 L-6,6 L0,0 Z M-44,0 L-6,-6 L0,0 Z" fill="#2b2418"/>
+        <path d="M0,-27 L3,-3 L27,0 L3,3 L0,27 L-3,3 L-27,0 L-3,-3 Z" transform="rotate(45)" fill="#efe1b8" stroke="#2b2418" stroke-width=".8"/>
+        <text y="-47" text-anchor="middle" font-family="Coronos" font-size="13" fill="#2b2418">N</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <div><b>Brasatreva</b>onde a estrela caiu e a terra assentou</div>
+      <div><b>Sangueterna</b>a noite, e a guerra que não acaba</div>
+      <div><b>Cinzaferro</b>o fogo que se queima por dentro</div>
+      <div><b>Floracor</b>a floresta que não quer ficar só</div>
+      <div><b>Tormavento</b>o vento que não aprendeu a parar</div>
+      <div><b>Lembrafria</b>o gelo, a memória e o descanso</div>
+    </div>
+  </article>
+
+  <!-- ================= VERSO: O OLHO DE ASTRA ================= -->
+  <article class="page" id="verso">
+    <div class="grain"></div><div class="burn"></div><div class="crease"></div>
+    <div class="stain" style="width:40mm;height:40mm;left:30mm;top:200mm"></div>
+    <div class="orn-v orn-top" data-rep="O OLHO LEMBRA O QUE A ESTRELA ESQUECEU "></div>
+    <div class="orn-v orn-bot" data-rep="O OLHO LEMBRA O QUE A ESTRELA ESQUECEU "></div>
+    <div class="orn-r orn-l" data-rope="SANGUETERNA CULPA O OLHO POR SER MAIS FACIL"></div>
+    <div class="orn-r orn-rr" data-rope="SANGUETERNA CULPA O OLHO POR SER MAIS FACIL"></div>
+
+    <div class="hand letter">
+      Minha próxima parada é Eralor. Quero investigar um tal de Olho de Astra. O nome ainda parece ser algo que se mantém. Ouvi dizer que, há muito tempo, foi um artefato que controlava a magia, e muita gente de Sangueterna jura que foi de lá que veio o MagiCentre.
+    </div>
+    <div class="plate"><img src="/introducao/olho-de-astra.png" alt=""></div>
+    <div class="secrets">
+      <div class="secret" data-t="Ha um pequeno goblin que afirma saber a origem do magicentre."></div>
+      <div class="secret" data-t="Pitagoras me acompanha em viagens de volta para casa dele."></div>
+    </div>
+  </article>
+
+  <script>
+    document.querySelectorAll('[data-rep]').forEach(el => { el.textContent = el.dataset.rep.repeat(el.classList.contains('seal') ? 1 : 12); });
+    document.querySelectorAll('[data-rope]').forEach(el => {
+      const t = el.dataset.rope.replace(/ /g,'');
+      for (let i = 0; i < 60; i++) { const s = document.createElement('span'); s.textContent = t[i % t.length]; el.appendChild(s); }
+    });
+    document.querySelectorAll('.secret').forEach(el => { el.textContent = el.dataset.t; });
+  </script>
+</body>
